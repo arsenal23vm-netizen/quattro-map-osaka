@@ -2,18 +2,19 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { ShopExplorer } from "@/components/ShopExplorer";
+import { guides } from "@/data/guides";
 import { shops as allShops } from "@/data/shops";
-import { getPublishedShops } from "@/lib/shops";
 import { siteOwnerNote } from "@/data/site";
 import { wards } from "@/data/wards";
+import { getPublishedShops } from "@/lib/shops";
 import { absoluteUrl, buildPageMetadata, siteDescription, siteKeywords, siteName } from "@/lib/seo";
 import { getSiteStats } from "@/lib/site-stats";
 
 export const metadata: Metadata = {
   ...buildPageMetadata({
-    title: "大阪のクアトロフォルマッジを探す",
+    title: "大阪でクアトロフォルマッジを探す｜大阪市のピザ・イタリアン専門マップ",
     description:
-      "大阪市でクアトロフォルマッジが食べられるピザ屋・イタリアンを、地図、エリア、Googleレビュー、アクセス、公式URLから探せる情報サイトです。",
+      "大阪市でクアトロフォルマッジが食べられるピザ屋・イタリアンを、地図、梅田・なんば・心斎橋等の主要エリア、Googleレビュー、アクセス、公式URLから探せる情報サイトです。",
     path: "/",
     absoluteTitle: true,
   }),
@@ -24,6 +25,58 @@ export default function Home() {
   const shops = getPublishedShops();
   const siteStats = getSiteStats(allShops);
   const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
+  // 主要ガイドを検索
+  const umedaGuide =
+    guides.find((g) => g.station === "梅田駅") ??
+    guides.find((g) => g.station === "大阪駅");
+  const nambaGuide =
+    guides.find((g) => g.station === "なんば駅") ??
+    guides.find((g) => g.station === "難波駅");
+  const shinsaibashiGuide = guides.find((g) => g.station === "心斎橋駅");
+  const lunchGuide = guides.find((g) => g.slug === "lunch");
+  const honeyGuide = guides.find((g) => g.slug === "with-honey");
+  const verifiedGuide = guides.find((g) => g.slug === "verified");
+
+  const featuredGuides = [
+    {
+      title: "梅田エリア",
+      description: "梅田・大阪駅周辺のクアトロフォルマッジ",
+      guide: umedaGuide,
+      badge: "主要エリア",
+    },
+    {
+      title: "なんばエリア",
+      description: "なんば・難波周辺のクアトロフォルマッジ",
+      guide: nambaGuide,
+      badge: "主要エリア",
+    },
+    {
+      title: "心斎橋エリア",
+      description: "心斎橋・堀江周辺のクアトロフォルマッジ",
+      guide: shinsaibashiGuide,
+      badge: "主要エリア",
+    },
+    {
+      title: "ランチ営業あり",
+      description: "お昼にクアトロフォルマッジが食べられるお店",
+      guide: lunchGuide,
+      badge: "シーン別",
+    },
+    {
+      title: "はちみつあり",
+      description: "甘じょっぱい組み合わせが楽しめるお店",
+      guide: honeyGuide,
+      badge: "こだわり",
+    },
+    {
+      title: "提供確認済み店",
+      description: "公式情報・実食で提供が確認できた安心店",
+      guide: verifiedGuide,
+      badge: "信頼性",
+    },
+  ].filter((item) => item.guide !== undefined);
+
   const jsonLd = [
     {
       "@context": "https://schema.org",
@@ -67,18 +120,22 @@ export default function Home() {
         </div>
         <div className="container hero-grid">
           <div className="hero-copy">
-            <span className="eyebrow">OSAKA · QUATTRO FORMAGGI</span>
-            <h1>
-              大阪で出会う、
-              <br />
-              <em>4種のチーズ</em>の一枚。
-            </h1>
-            <p>
-              クアトロフォルマッジが食べられる大阪市内のピザ屋・イタリアンを、地図・エリア・アクセス情報から探せる専門サイトです。
+            <span className="eyebrow">OSAKA · QUATTRO FORMAGGI GUIDE</span>
+            <h1>大阪でクアトロフォルマッジを探す</h1>
+            <p className="hero-subheading">
+              大阪で出会う、<em>4種のチーズ</em>の一枚。
             </p>
-            <a className="primary-button" href="#shops">
-              近くのお店を探す
-            </a>
+            <p>
+              クアトロフォルマッジが食べられる大阪市内のピザ屋・イタリアンを、地図・梅田やなんば等の主要駅・エリア・アクセス情報から探せる専門情報サイトです。
+            </p>
+            <div className="hero-actions">
+              <a className="primary-button" href="#shops">
+                近くのお店を探す
+              </a>
+              <a className="secondary-button" href="#popular-guides">
+                人気エリア・条件から探す ↓
+              </a>
+            </div>
           </div>
           <div className="hero-sign">
             <span>
@@ -117,6 +174,25 @@ export default function Home() {
           </div>
         </div>
       </div>
+
+      <section className="popular-guides-section container" id="popular-guides">
+        <span className="eyebrow">POPULAR GUIDES</span>
+        <h2>人気エリア・条件から探す</h2>
+        <div className="popular-guides-grid">
+          {featuredGuides.map((item) => (
+            <Link
+              key={item.guide!.slug}
+              className="popular-guide-card"
+              href={`/guides/${item.guide!.slug}`}
+            >
+              <div className="popular-guide-badge">{item.badge}</div>
+              <h3>{item.title}</h3>
+              <p>{item.description}</p>
+              <span className="popular-guide-link">ガイドを見る →</span>
+            </Link>
+          ))}
+        </div>
+      </section>
 
       <section className="story-section container">
         <div className="story-photo">

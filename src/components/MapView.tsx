@@ -2,16 +2,22 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { trackShopDetailClick } from "@/lib/analytics";
 import type { Shop } from "@/types/shop";
 
 type MapsApi = {
   Map: new (element: HTMLElement, options: object) => MapInstance;
   InfoWindow: new () => InfoInstance;
-  marker: { AdvancedMarkerElement: new (options: object) => MarkerInstance };
+  marker: {
+    AdvancedMarkerElement?: new (options: object) => MarkerInstance;
+    PinElement?: new (options: object) => PinInstance;
+  };
+  Marker?: new (options: object) => MarkerInstance;
 };
 type MapInstance = object;
 type InfoInstance = { setContent: (value: string) => void; open: (options: object) => void };
 type MarkerInstance = { addListener: (event: string, callback: () => void) => void };
+type PinInstance = { element: HTMLElement };
 
 declare global {
   interface Window {
@@ -46,14 +52,53 @@ export function MapView({ shops }: { shops: Shop[] }) {
         shops
           .filter((shop) => shop.latitude !== undefined && shop.longitude !== undefined)
           .forEach((shop) => {
-            const marker = new window.google!.maps.marker.AdvancedMarkerElement({
-              map,
-              position: { lat: shop.latitude!, lng: shop.longitude! },
-              title: shop.name,
-            });
+            const isVerified =
+              shop.verificationStatus === "verified_official" ||
+              shop.verificationStatus === "verified_review";
+
+            const statusText =
+              shop.verificationStatus === "verified_official"
+                ? "公式確認済み"
+                : shop.verificationStatus === "verified_review"
+                  ? "口コミ確認"
+                  : "提供状況を確認中";
+
+            const statusColor = isVerified ? "#15803d" : "#ca8a04";
+
+            let marker: MarkerInstance;
+
+            if (
+              window.google?.maps?.marker?.AdvancedMarkerElement &&
+              window.google?.maps?.marker?.PinElement
+            ) {
+              const pin = new window.google.maps.marker.PinElement({
+                background: isVerified ? "#15803d" : "#e05a47",
+                borderColor: "#ffffff",
+                glyphColor: "#ffffff",
+              });
+              marker = new window.google.maps.marker.AdvancedMarkerElement({
+                map,
+                position: { lat: shop.latitude!, lng: shop.longitude! },
+                title: shop.name,
+                content: pin.element,
+              });
+            } else {
+              marker = new window.google!.maps.marker.AdvancedMarkerElement!({
+                map,
+                position: { lat: shop.latitude!, lng: shop.longitude! },
+                title: shop.name,
+              });
+            }
+
             marker.addListener("click", () => {
+              const ratingText = shop.googleRating ? ` ★${shop.googleRating.toFixed(1)}` : "";
               info.setContent(
-                `<div class="map-pop"><b>${shop.name}</b><br><a href="${basePath}/shops/${shop.slug}">詳細を見る</a></div>`,
+                `<div class="map-pop" style="padding:4px;font-family:inherit;">
+                  <b style="font-size:14px;color:#1e293b;">${shop.name}</b>${ratingText}<br>
+                  <span style="display:inline-block;margin:4px 0;font-size:11px;padding:2px 6px;border-radius:4px;background:${statusColor}15;color:${statusColor};font-weight:600;">${statusText}</span><br>
+                  <span style="font-size:12px;color:#64748b;">${shop.nearestStation ?? shop.ward}</span><br>
+                  <a href="${basePath}/shops/${shop.slug}" style="display:inline-block;margin-top:6px;font-size:12px;color:#e05a47;font-weight:bold;text-decoration:underline;">詳細・メニューを見る →</a>
+                </div>`,
               );
               info.open({ map, anchor: marker });
             });
@@ -89,10 +134,12 @@ export function MapView({ shops }: { shops: Shop[] }) {
           referrerPolicy="no-referrer-when-downgrade"
           allowFullScreen
         />
-        <div>
-          <strong>Google Mapsで大阪市の候補店を表示中</strong>
-          <span>正確な住所・営業時間・メニューは店舗ページと公式情報で確認してください。</span>
-          <Link href="/submit">お店の情報を送る →</Link>
+        <div className="map-fallback-note">
+          <strong>大阪市全域の広域検索マップを表示中</strong>
+          <span>
+            ※各店舗の正確な位置・営業時間・最新メニューは、下記の一覧カードおよび個別店舗ページで確認できます。
+          </span>
+          <Link href="/submit">掲載・情報の修正依頼はこちら →</Link>
         </div>
       </div>
     );

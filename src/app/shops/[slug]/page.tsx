@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { HoneyBadge } from "@/components/HoneyBadge";
 import { VerificationBadge } from "@/components/VerificationBadge";
+import { ShopDetailActions } from "@/components/ShopDetailActions";
 import { getGuidesForShop } from "@/data/guides";
 import { getShopBySlug } from "@/lib/shops";
 import { shops } from "@/data/shops";
@@ -193,35 +194,7 @@ export default async function ShopPage({ params }: Props) {
           </section>
         </article>
 
-        <aside className="side-card">
-          <h2>店舗情報</h2>
-          <p>{shop.address}</p>
-          <a className="primary-button" href={shop.googleMapsUrl} target="_blank" rel="noreferrer">
-            Google Mapsで開く
-          </a>
-          <div className="side-links">
-            {shop.googleMapsUrl && (
-              <a href={shop.googleMapsUrl} target="_blank" rel="noreferrer">
-                Google Mapsの写真・レビュー →
-              </a>
-            )}
-            {shop.websiteUrl && (
-              <a href={shop.websiteUrl} target="_blank" rel="noreferrer">
-                店舗URL →
-              </a>
-            )}
-            {shop.instagramUrl && (
-              <a href={shop.instagramUrl} target="_blank" rel="noreferrer">
-                Instagram →
-              </a>
-            )}
-            {shop.sourceUrls?.slice(0, 3).map((url, index) => (
-              <a key={url} href={url} target="_blank" rel="noreferrer">
-                情報源{index + 1} →
-              </a>
-            ))}
-          </div>
-        </aside>
+        <ShopDetailActions shop={shop} />
       </div>
     </>
   );

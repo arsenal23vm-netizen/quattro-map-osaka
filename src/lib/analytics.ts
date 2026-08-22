@@ -59,6 +59,61 @@ export function trackOutboundClick(label: string, url: string) {
   });
 }
 
+export function trackShopDetailClick(shopSlug: string, shopName?: string) {
+  event("shop_detail_click", {
+    shop_slug: shopSlug,
+    shop_name: shopName,
+    page_path: getPagePath(),
+  });
+}
+
+export function trackGoogleMapsClick(shopSlug: string, mapsUrl?: string) {
+  event("google_maps_click", {
+    shop_slug: shopSlug,
+    maps_url: mapsUrl,
+    page_path: getPagePath(),
+  });
+}
+
+export function trackOfficialSiteClick(shopSlug: string, siteUrl?: string) {
+  event("official_site_click", {
+    shop_slug: shopSlug,
+    site_url: siteUrl,
+    page_path: getPagePath(),
+  });
+}
+
+export function trackSubmissionSubmit(ward: string, shopName: string) {
+  event("submission_submit", {
+    ward,
+    shop_name: shopName,
+    page_path: getPagePath(),
+  });
+}
+
+export function trackGuideClick(guideSlug: string, title?: string) {
+  event("guide_click", {
+    guide_slug: guideSlug,
+    title,
+    page_path: getPagePath(),
+  });
+}
+
+export function trackFilterChange(filterType: string, value: string) {
+  event("filter_change", {
+    filter_type: filterType,
+    value,
+    page_path: getPagePath(),
+  });
+}
+
+export function trackSortChange(sortValue: string) {
+  event("sort_change", {
+    sort_value: sortValue,
+    page_path: getPagePath(),
+  });
+}
+
 export function trackNewsletterSignup(location: string) {
   event("newsletter_signup", {
     location,
