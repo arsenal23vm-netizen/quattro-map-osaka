@@ -9,7 +9,6 @@ import type { Shop } from "@/types/shop";
 
 export function ShopCard({ shop }: { shop: Shop }) {
   const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
-  const externalUrl = shop.websiteUrl ?? shop.googleMapsUrl;
 
   return (
     <article className="shop-card">
@@ -62,14 +61,14 @@ export function ShopCard({ shop }: { shop: Shop }) {
         >
           詳細を見る →
         </Link>
-        {externalUrl && (
+        {shop.websiteUrl && (
           <a
-            href={externalUrl}
+            href={shop.websiteUrl}
             target="_blank"
             rel="noreferrer"
-            onClick={() => trackOfficialSiteClick(shop.slug, externalUrl)}
+            onClick={() => trackOfficialSiteClick(shop.slug, shop.websiteUrl!)}
           >
-            店舗URL →
+            公式サイト →
           </a>
         )}
         {shop.googleMapsUrl && (

@@ -298,7 +298,8 @@ export const shops: Shop[] = [
     ],
     "imageUrl": "/images/quattro-formaggi-hero.png",
     "published": true,
-    "sample": false
+    "sample": false,
+    "websiteUrl": "https://www.tablecheck.com/shops/la-barcaccia/reserve"
   },
   {
     "id": "9",
@@ -477,7 +478,8 @@ export const shops: Shop[] = [
     ],
     "imageUrl": "/images/osaka-pizzeria-interior.png",
     "published": true,
-    "sample": false
+    "sample": false,
+    "websiteUrl": "https://asse1101.com/"
   },
   {
     "id": "14",
@@ -803,7 +805,8 @@ export const shops: Shop[] = [
     ],
     "imageUrl": "/images/osaka-pizzeria-interior.png",
     "published": true,
-    "sample": false
+    "sample": false,
+    "websiteUrl": "https://www.facebook.com/pizzeriadatigre"
   },
   {
     "id": "23",
@@ -839,7 +842,8 @@ export const shops: Shop[] = [
     ],
     "imageUrl": "/images/quattro-formaggi-hero.png",
     "published": true,
-    "sample": false
+    "sample": false,
+    "websiteUrl": "http://www.cuorerudino.com/"
   },
   {
     "id": "24",
@@ -987,7 +991,8 @@ export const shops: Shop[] = [
     ],
     "imageUrl": "/images/quattro-formaggi-hero.png",
     "published": true,
-    "sample": false
+    "sample": false,
+    "websiteUrl": "https://pizzeriadadots.jp/"
   },
   {
     "id": "28",
@@ -1022,7 +1027,8 @@ export const shops: Shop[] = [
     ],
     "imageUrl": "/images/osaka-pizzeria-interior.png",
     "published": true,
-    "sample": false
+    "sample": false,
+    "websiteUrl": "https://pizzeria8-minamihorie.owst.jp/"
   },
   {
     "id": "29",
@@ -1168,7 +1174,8 @@ export const shops: Shop[] = [
     ],
     "imageUrl": "/images/quattro-formaggi-hero.png",
     "published": true,
-    "sample": false
+    "sample": false,
+    "websiteUrl": "https://www.facebook.com/pizzaregalo"
   },
   {
     "id": "33",
@@ -1238,7 +1245,9 @@ export const shops: Shop[] = [
     ],
     "imageUrl": "/images/osaka-pizzeria-interior.png",
     "published": true,
-    "sample": false
+    "sample": false,
+    "websiteUrl": "https://www.tablecheck.com/shops/dal-brigante/reserve",
+    "instagramUrl": "https://www.instagram.com/pizzeriadalbrigante/"
   },
   {
     "id": "35",
@@ -1384,7 +1393,8 @@ export const shops: Shop[] = [
     ],
     "imageUrl": "/images/quattro-formaggi-hero.png",
     "published": true,
-    "sample": false
+    "sample": false,
+    "websiteUrl": "https://himawarifukushima.stores.jp/"
   },
   {
     "id": "39",
@@ -1606,7 +1616,8 @@ export const shops: Shop[] = [
     ],
     "imageUrl": "/images/quattro-formaggi-hero.png",
     "published": true,
-    "sample": false
+    "sample": false,
+    "websiteUrl": "https://pizzeria-cafe-koberta.com/"
   },
   {
     "id": "45",
@@ -1783,7 +1794,8 @@ export const shops: Shop[] = [
     ],
     "imageUrl": "/images/osaka-pizzeria-interior.png",
     "published": true,
-    "sample": false
+    "sample": false,
+    "websiteUrl": "https://tablenice.jp/"
   },
   {
     "id": "50",
