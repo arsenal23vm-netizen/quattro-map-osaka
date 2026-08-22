@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { trackShopDetailClick } from "@/lib/analytics";
 import type { Shop } from "@/types/shop";
 
 type MapsApi = {
