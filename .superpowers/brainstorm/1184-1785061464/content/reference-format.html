@@ -1,0 +1,59 @@
+<style>
+  .market-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; margin-top:24px; }
+  .market-card { cursor:pointer; border:2px solid transparent; border-radius:14px; overflow:hidden; background:#fff; box-shadow:0 10px 32px rgba(10,24,45,.12); transition:.2s; }
+  .market-card:hover { transform:translateY(-3px); }
+  .market-card.selected { border-color:#2878ff; box-shadow:0 0 0 4px rgba(40,120,255,.13); }
+  .display { min-height:230px; padding:22px; color:#fff; font-family:Arial,"Yu Gothic UI",sans-serif; }
+  .display small { display:block; letter-spacing:.08em; opacity:.86; }
+  .display .value { margin-top:20px; font-size:42px; font-weight:800; font-variant-numeric:tabular-nums; letter-spacing:-.03em; }
+  .display .delta { margin-top:8px; font-size:19px; font-weight:700; }
+  .display .rows { display:grid; grid-template-columns:1fr 1fr; gap:8px 18px; margin-top:20px; padding-top:14px; border-top:1px solid rgba(255,255,255,.35); font-size:12px; }
+  .tv { background:linear-gradient(145deg,#1685cf,#064a97); }
+  .tv .delta { color:#ffcfcb; }
+  .web { background:#fff; color:#222; border-bottom:1px solid #ddd; }
+  .web small { color:#555; }
+  .web .delta { color:#c52323; }
+  .web .rows { border-color:#ddd; color:#555; }
+  .board { background:radial-gradient(circle at 70% 35%,#14385f,#051324 70%); color:#eaf7ff; }
+  .board .value { color:#f3df38; text-shadow:0 0 12px rgba(243,223,56,.35); }
+  .board .delta { color:#ff5252; }
+  .card-copy { padding:16px 18px 19px; }
+  .card-copy h3 { margin:0 0 5px; }
+  .card-copy p { margin:0; color:#5e6672; font-size:14px; }
+  @media(max-width:900px){ .market-grid{grid-template-columns:1fr;} }
+</style>
+
+<h2>どの「日経平均の表示」を時計にしたいですか？</h2>
+<p class="subtitle">完全再現したい元デザインに最も近いものをクリックしてください。違う場合は、元画像やURLがあると特定できます。</p>
+
+<div class="market-grid">
+  <div class="market-card" data-choice="tv-news" onclick="toggleSelect(this)">
+    <div class="display tv">
+      <small>日経平均株価</small>
+      <div class="value">44,235.51</div>
+      <div class="delta">＋397.84</div>
+      <div class="rows"><span>始値 43,876.22</span><span>高値 44,251.65</span><span>安値 43,870.54</span><span>15:00 現在</span></div>
+    </div>
+    <div class="card-copy"><h3>A　テレビニュース型</h3><p>青い情報パネル、大きな白数字、騰落を赤で強調。</p></div>
+  </div>
+
+  <div class="market-card" data-choice="web-card" onclick="toggleSelect(this)">
+    <div class="display web">
+      <small>日経平均株価</small>
+      <div class="value">44,235.51</div>
+      <div class="delta">＋397.84　＋0.91%</div>
+      <div class="rows"><span>前日終値 43,837.67</span><span>始値 43,876.22</span><span>高値 44,251.65</span><span>安値 43,870.54</span></div>
+    </div>
+    <div class="card-copy"><h3>B　金融サイト型</h3><p>白背景の指数カード。数値と補助情報を端正に整理。</p></div>
+  </div>
+
+  <div class="market-card" data-choice="street-board" onclick="toggleSelect(this)">
+    <div class="display board">
+      <small>日経平均株価　NIKKEI 225</small>
+      <div class="value">44,235.51</div>
+      <div class="delta">▲ 397.84</div>
+      <div class="rows"><span>始値 43,876.22</span><span>高値 44,251.65</span><span>安値 43,870.54</span><span>QUICK 15:34</span></div>
+    </div>
+    <div class="card-copy"><h3>C　街頭電光掲示板型</h3><p>濃紺背景、発光する黄・白数字、密度の高い市況表示。</p></div>
+  </div>
+</div>

@@ -1,0 +1,67 @@
+<style>
+  .clock-stage{padding:22px;border-radius:18px;background:linear-gradient(145deg,#e9eef6,#cbd5e4);box-shadow:inset 0 1px 0 #fff}
+  .clock-shell{max-width:1080px;margin:auto;overflow:hidden;border-radius:12px;background:#02070c;box-shadow:0 24px 60px rgba(1,10,24,.35);font-family:Arial,"Yu Gothic UI",sans-serif}
+  .clock-head{display:flex;align-items:baseline;gap:34px;padding:24px 40px 18px;color:#f3feff;text-shadow:0 2px 0 #274458,0 0 8px #b8f6ff80}
+  .clock-head strong{font-size:clamp(26px,4.2vw,54px);letter-spacing:.03em}
+  .clock-head span{font-size:clamp(18px,2.7vw,36px);font-weight:800}
+  .clock-head button{margin-left:auto;width:42px;height:42px;border:1px solid #7894aa;border-radius:50%;background:#132331;color:#eaffff;font-size:21px}
+  .blue-panel{margin:0 28px 28px;padding:30px 46px 34px;border-radius:14px;background:linear-gradient(140deg,#0872ff 0%,#0262ec 55%,#0158dc 100%);box-shadow:inset 0 0 22px #18a1ff80,0 0 8px #137eff}
+  .data-row{display:grid;grid-template-columns:minmax(230px,.75fr) minmax(340px,1.25fr);align-items:center;gap:26px;margin:0 0 16px}
+  .label-ja{display:inline-block;min-width:170px;color:#f7ffff;font-size:clamp(24px,3.5vw,47px);font-weight:900;text-shadow:0 3px 1px #144d8f,0 0 5px #bffaff}
+  .label-en{color:#fff;font-size:clamp(16px,2vw,29px);font-weight:800;text-shadow:0 2px 1px #174b8c}
+  .current{margin-bottom:28px}
+  .current .value{padding:10px 28px;border:5px solid #0055cc;background:#eefeff;color:#064fd2;font-size:clamp(54px,9vw,112px);font-weight:500;line-height:1;text-align:right;letter-spacing:.025em;box-shadow:0 3px 6px #003da8}
+  .detail-value{padding:7px 22px;color:#faffff;font-size:clamp(25px,4vw,54px);font-weight:800;line-height:1.15;text-align:right;text-shadow:0 3px 2px #164c91}
+  .accent{border:5px solid #0756d5;background:linear-gradient(#f13d55,#ed334b);box-shadow:0 2px 4px #003eab}
+  .zone{font-size:clamp(19px,2.8vw,38px)}
+  .approve{margin-top:22px;text-align:center}
+  .approve .option{display:inline-flex;min-width:320px;text-align:left}
+  @media(max-width:760px){
+    .clock-head{padding:18px 18px 14px;gap:12px;flex-wrap:wrap}.clock-head button{width:36px;height:36px}
+    .blue-panel{margin:0 10px 10px;padding:20px 18px}
+    .data-row{grid-template-columns:1fr;gap:6px;margin-bottom:18px}
+    .current .value,.detail-value{text-align:center}.label-ja{min-width:0;margin-right:10px}
+  }
+</style>
+
+<h2>画面デザイン案</h2>
+<p class="subtitle">参照画像の構図を保ち、株価の情報欄を時計情報へ置き換えています。歯車から設定画面を開く想定です。</p>
+
+<div class="clock-stage">
+  <div class="clock-shell">
+    <header class="clock-head">
+      <strong>日本標準時</strong>
+      <span>Japan Standard Time 225</span>
+      <button aria-label="設定">⚙</button>
+    </header>
+    <main class="blue-panel">
+      <div class="data-row current">
+        <div><span class="label-ja">現在時刻</span><span class="label-en">Current Time</span></div>
+        <div class="value">14:35</div>
+      </div>
+      <div class="data-row">
+        <div><span class="label-ja">日付</span><span class="label-en">Date</span></div>
+        <div class="detail-value accent">2026.07.26</div>
+      </div>
+      <div class="data-row">
+        <div><span class="label-ja">曜日</span><span class="label-en">Day</span></div>
+        <div class="detail-value">日曜日 / Sunday</div>
+      </div>
+      <div class="data-row">
+        <div><span class="label-ja">秒</span><span class="label-en">Seconds</span></div>
+        <div class="detail-value">42</div>
+      </div>
+      <div class="data-row">
+        <div><span class="label-ja">時間帯</span><span class="label-en">Time Zone</span></div>
+        <div class="detail-value zone">Asia/Tokyo（JST）</div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<div class="approve">
+  <div class="option" data-choice="visual-approved" onclick="toggleSelect(this)">
+    <div class="letter">✓</div>
+    <div class="content"><h3>このデザイン方向で進める</h3><p>細部は実装時にレスポンシブ調整します。</p></div>
+  </div>
+</div>
